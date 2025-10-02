@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome Todo List</title>
+    
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body>
+
+<div class="page-bg"> <div class="card"> <h1 class="title">Todo List</h1>
+
+
+<form id="todo-form" class="form-row" aria-label="Form tambah todo">
+    <input id="todo-input" name="todo" type="text" placeholder="Add a todo . . ." class="input-main" autocomplete="off" />
+    <input id="date-input" name="date" type="date" class="input-date" />
+    <button type="submit" id="add-btn" class="btn-add" aria-label="Tambah todo">+</button>
+</form>
+
+
+<div id="validation-msg" class="validation" aria-live="polite"></div>
+
+
+<div class="controls-row">
+    <div class="left-controls">
+        <button id="filter-toggle" class="btn-filter">FILTER</button>
+        <input id="search-input" class="search" placeholder="Cari tugas..." aria-label="Cari tugas" />
+    </div>
+    <div class="right-controls">
+        <select id="date-filter" class="select-filter" aria-label="Filter tanggal">
+            <option value="all">Semua</option>
+            <option value="today">Hari ini</option>
+            <option value="upcoming">Akan datang</option>
+            <option value="past">Lewat</option>
+        </select>
+        <button id="delete-all" class="btn-delete">DELETE ALL</button>
+    </div>
+</div>
+
+
+<div class="table-wrap">
+    <div class="table-head">
+        <div>TASK</div>
+        <div>DUE DATE</div>
+        <div>STATUS</div>
+        <div>ACTIONS</div>
+    </div>
+    <ul id="todo-list" class="table-body" aria-live="polite">
+        <li class="empty">No task found</li>
+    </ul>
+</div>
+
+</div> </div> <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+        <h3>Edit Task</h3>
+        <form id="edit-form">
+            <input id="edit-text" required />
+            <input id="edit-date" type="date" required />
+            <div class="modal-actions">
+                <button type="button" id="cancel-edit">Cancel</button>
+                <button type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>
